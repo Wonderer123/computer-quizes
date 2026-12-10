@@ -78,33 +78,33 @@
     var html = '' +
       '<header class="hero"><div class="wrap">' +
         '<p class="eyebrow">IBPS RRB PO &amp; Clerk Mains · Computer Knowledge</p>' +
-        '<h1>DBMS &amp; Memory: Mock Tests</h1>' +
-        '<p class="lead">Asli exam jaisa pattern: 40 sawal, 20 marks, 15 minute, ¼ negative marking. Har option ka reason Hinglish me milega.</p>' +
-        '<div class="pills"><span>+0.5 sahi</span><span>−0.125 galat</span><span>0 skip</span><span>~22 sec / sawal</span></div>' +
+        '<h1>DBMS &amp; Memory Mock Tests</h1>' +
+        '<p class="lead">Real exam pattern: 40 questions, 20 marks, 15 minutes, ¼ negative marking. Every option comes with an explanation.</p>' +
+        '<div class="pills"><span>+0.5 correct</span><span>−0.125 wrong</span><span>0 skipped</span><span>~22 sec per question</span></div>' +
       '</div></header>' +
       '<div class="wrap home-body">' +
-        (liveSet ? '<div class="card resume"><p><b>Aapka ek test adhoora hai:</b> ' + esc(liveSet.title) + ' (' + (live.mode === 'exam' ? 'Exam' : 'Practice') + ')' +
-          (live.mode === 'exam' ? ', ' + fmtTime(live.remaining) + ' baaki' : '') + '</p>' +
-          '<div style="display:flex;gap:8px"><button class="btn sm ghost" id="btn-discard">Chhod do</button><button class="btn sm primary" id="btn-resume">Wahi se shuru karo</button></div></div>' : '') +
+        (liveSet ? '<div class="card resume"><p><b>You have an unfinished test:</b> ' + esc(liveSet.title) + ' (' + (live.mode === 'exam' ? 'Exam' : 'Practice') + ')' +
+          (live.mode === 'exam' ? ', ' + fmtTime(live.remaining) + ' left' : '') + '</p>' +
+          '<div style="display:flex;gap:8px"><button class="btn sm ghost" id="btn-discard">Discard</button><button class="btn sm primary" id="btn-resume">Resume</button></div></div>' : '') +
         '<div class="card setup">' +
-          '<label class="field" id="f-name"><span>Aapka naam</span>' +
-            '<input id="inp-name" type="text" maxlength="40" autocomplete="name" placeholder="Jaise: Priya" value="' + esc(name) + '">' +
-            '<div class="hint">Login nahi chahiye. Naam sirf result pehchanne ke liye hai.</div></label>' +
-          '<div class="field"><span>Mode chuno</span><div class="seg" role="radiogroup" aria-label="Mode">' +
-            '<button type="button" role="radio" data-mode="exam" aria-checked="' + (mode === 'exam') + '"><b>Exam mode</b><small>15 min timer. Answers aur reasons end me.</small></button>' +
-            '<button type="button" role="radio" data-mode="practice" aria-checked="' + (mode === 'practice') + '"><b>Practice mode</b><small>No timer. Har answer ke turant baad reason.</small></button>' +
+          '<label class="field" id="f-name"><span>Your name</span>' +
+            '<input id="inp-name" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Priya" value="' + esc(name) + '">' +
+            '<div class="hint">No login needed. Your name only labels your results.</div></label>' +
+          '<div class="field"><span>Mode</span><div class="seg" role="radiogroup" aria-label="Mode">' +
+            '<button type="button" role="radio" data-mode="exam" aria-checked="' + (mode === 'exam') + '"><b>Exam mode</b><small>15-minute timer. Answers and explanations at the end.</small></button>' +
+            '<button type="button" role="radio" data-mode="practice" aria-checked="' + (mode === 'practice') + '"><b>Practice mode</b><small>No timer. Explanation right after each answer.</small></button>' +
           '</div></div>' +
         '</div>' +
         '<div class="sets">' + SETS.map(setCard).join('') + '</div>' +
         historyHtml(hist) +
-        '<div class="card how"><h3>Kaise chalega?</h3><ol>' +
-          '<li>Naam likho, mode chuno, aur Set 1 ya Set 2 start karo.</li>' +
-          '<li>Option par tap karo. Keyboard par <b>1–5</b> ya <b>A–E</b> se bhi answer de sakte ho.</li>' +
-          '<li>Pakka na ho to <b>Mark for Review</b> karo, baad me wapas aao. Bilkul idea na ho to skip karo: galat answer par 0.125 marks katenge.</li>' +
-          '<li>Submit ke baad score, topic-wise analysis aur har galat answer ka reason milega.</li>' +
+        '<div class="card how"><h3>How it works</h3><ol>' +
+          '<li>Enter your name, pick a mode, and start Set 1 or Set 2.</li>' +
+          '<li>Tap an option, or press <b>1–5</b> / <b>A–E</b> on a keyboard.</li>' +
+          '<li>Not sure? Use <b>Mark for Review</b> and come back later. No idea at all? Skip it: a wrong answer costs 0.125 marks.</li>' +
+          '<li>After submitting you get your score, a topic-wise analysis, and the reason behind every answer.</li>' +
         '</ol></div>' +
       '</div>' +
-      '<footer class="site">Pattern: IBPS CRP RRBs-XV. Sawal RRB PYQs aur standard sources par based hain; har sawal ka source answer ke saath likha hai.</footer>';
+      '<footer class="site">Pattern: IBPS CRP RRBs-XV. Questions are based on RRB previous-year papers and standard sources; each question shows its source after you answer.</footer>';
 
     $('#view-home').innerHTML = html;
     show('home');
@@ -126,8 +126,8 @@
     });
     var clr = $('#btn-clear-hist');
     if (clr) clr.onclick = function () {
-      modal({ title: 'History delete karein?', body: '<p>Is device par save saare purane results hat jayenge.</p>',
-        actions: [{ label: 'Nahi' }, { label: 'Haan, delete', cls: 'danger', onClick: function () { drop(KEY.hist); renderHome(); } }] });
+      modal({ title: 'Clear history?', body: '<p>All past results saved on this device will be removed.</p>',
+        actions: [{ label: 'Cancel' }, { label: 'Clear', cls: 'danger', onClick: function () { drop(KEY.hist); renderHome(); } }] });
     };
     if (liveSet) {
       $('#btn-resume').onclick = function () { S = live; renderQuiz(); };
@@ -141,7 +141,7 @@
     return '<article class="card set-card">' +
       '<h2>' + esc(set.title) + '</h2>' +
       '<p>' + esc(set.subtitle) + '</p>' +
-      '<div class="set-meta"><span class="chip">' + set.questions.length + ' sawal</span><span class="chip">' + fmtMarks(set.questions.length * CFG.marksPerQ) + ' marks</span><span class="chip">' + CFG.examMinutes + ' min</span><span class="chip">5 options</span></div>' +
+      '<div class="set-meta"><span class="chip">' + set.questions.length + ' questions</span><span class="chip">' + fmtMarks(set.questions.length * CFG.marksPerQ) + ' marks</span><span class="chip">' + CFG.examMinutes + ' min</span><span class="chip">5 options</span></div>' +
       '<div class="set-topics">' + topics.map(function (t) { return '<span class="chip lvl">' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<p class="muted" style="font-size:.9rem">' + esc(set.blurb) + '</p>' +
       '<button class="btn primary" data-start="' + esc(set.id) + '">Start ' + esc(set.title.split('·')[0].trim()) + ' →</button>' +
@@ -150,7 +150,7 @@
 
   function historyHtml(hist) {
     if (!hist.length) return '';
-    return '<div class="card hist"><h3>Aapke pichhle attempts (is device par)</h3>' +
+    return '<div class="card hist"><h3>Your previous attempts (on this device)</h3>' +
       hist.map(function (h) {
         var set = getSet(h.setId);
         return '<div class="hist-row"><div><b>' + fmtMarks(h.score) + ' / ' + fmtMarks(h.total * CFG.marksPerQ) + '</b> · ' + esc(set ? set.title : h.setId) +
@@ -158,7 +158,7 @@
           ' · ✓' + h.correct + ' ✗' + h.wrong + ' –' + h.skipped + '</small></div>' +
           '<button class="btn sm" data-review="' + esc(h.id) + '">Analysis</button></div>';
       }).join('') +
-      '<div class="hist-actions"><small class="muted">Last 20 attempts dikhte hain.</small><button class="btn sm ghost" id="btn-clear-hist">History clear karo</button></div></div>';
+      '<div class="hist-actions"><small class="muted">Showing up to the last 20 attempts.</small><button class="btn sm ghost" id="btn-clear-hist">Clear history</button></div></div>';
   }
 
   function tryStart(setId) {
@@ -168,8 +168,8 @@
     store(KEY.name, name);
     var live = load(KEY.live, null);
     if (live) {
-      modal({ title: 'Naya test shuru karein?', body: '<p>Aapka pichhla adhoora test hat jayega.</p>',
-        actions: [{ label: 'Cancel' }, { label: 'Haan, naya shuru', cls: 'primary', onClick: function () { startAttempt(setId); } }] });
+      modal({ title: 'Start a new test?', body: '<p>Your unfinished test will be discarded.</p>',
+        actions: [{ label: 'Cancel' }, { label: 'Start new test', cls: 'primary', onClick: function () { startAttempt(setId); } }] });
     } else startAttempt(setId);
   }
 
@@ -236,19 +236,19 @@
         (i === n - 1 ? '<button class="btn primary" id="b-finish">Save &amp; Submit</button>' : '<button class="btn primary" id="b-next">Save &amp; Next →</button>');
     } else {
       nav = '<button class="btn" id="b-prev"' + (i === 0 ? ' disabled' : '') + '>← Prev</button><span class="grow"></span>' +
-        (i === n - 1 ? '<button class="btn primary" id="b-finish">Test khatam karo</button>'
+        (i === n - 1 ? '<button class="btn primary" id="b-finish">Finish test</button>'
           : '<button class="btn ' + (reveal ? 'primary' : '') + '" id="b-next">' + (reveal ? 'Next →' : 'Skip →') + '</button>');
     }
 
     $('#qpane').innerHTML =
       '<div class="qmeta"><span class="qnum">Q' + (i + 1) + ' <small>/ ' + n + '</small></span>' +
         '<span class="chip">' + esc(q.topic) + '</span><span class="chip lvl">' + esc(q.lvl) + ' level</span>' +
-        (q.bonus ? '<span class="chip warn">Bonus · RRB PYQ me nahi aaya</span>' : '') + '</div>' +
+        (q.bonus ? '<span class="chip warn">Bonus · not seen in RRB papers</span>' : '') + '</div>' +
       '<h2 class="qtext">' + esc(q.q) + '</h2>' +
       '<div class="opts" role="group" aria-label="Options">' + opts + '</div>' +
       (reveal ? explainHtml(q, ord, chosen) : '') +
       '<div class="qnav">' + nav + '</div>' +
-      '<p class="kbd-hint">Shortcut: 1–5 / A–E = option chuno · ← → = prev/next' + (S.mode === 'exam' ? ' · M = mark for review' : '') + '</p>';
+      '<p class="kbd-hint">Shortcuts: 1–5 / A–E choose an option · ← → previous / next' + (S.mode === 'exam' ? ' · M mark for review' : '') + '</p>';
 
     $$('.opt', $('#qpane')).forEach(function (b) { b.onclick = function () { choose(+b.dataset.oi); }; });
     bind('#b-prev', function () { go(S.cur - 1); });
@@ -315,13 +315,13 @@
     var legend = S.mode === 'exam'
       ? '<span><i class="pa"></i>Answered (' + counts.a + ')</span><span><i class="pn"></i>Not answered (' + counts.n + ')</span>' +
         '<span><i class="pm"></i>Marked (' + counts.m + ')</span><span><i></i>Not visited (' + counts.v + ')</span>'
-      : '<span><i class="rok"></i>Sahi (' + counts.ok + ')</span><span><i class="rbad"></i>Galat (' + counts.bad + ')</span>' +
+      : '<span><i class="rok"></i>Correct (' + counts.ok + ')</span><span><i class="rbad"></i>Wrong (' + counts.bad + ')</span>' +
         '<span><i class="pn"></i>Skipped (' + counts.n + ')</span><span><i></i>Not visited (' + counts.v + ')</span>';
     var pal = $('#palette');
     pal.innerHTML = '<button class="btn sm ghost pal-close" id="pal-close" aria-label="Close">✕</button>' +
       '<h3>Question palette</h3><div class="pal-grid">' + btns + '</div>' +
       '<div class="legend">' + legend + '</div>' +
-      (S.mode === 'exam' ? '<p class="muted" style="font-size:.75rem;margin:10px 0 0">Marked + answered (hari bindi) wale sawal bhi check honge.</p>' : '') +
+      (S.mode === 'exam' ? '<p class="muted" style="font-size:.75rem;margin:10px 0 0">Questions that are answered and marked (green dot) are still evaluated.</p>' : '') +
       '<button class="btn danger pal-submit" id="pal-submit">Submit test</button>';
     $$('.pal-btn', pal).forEach(function (b) { b.onclick = function () { go(+b.dataset.q); }; });
     $('#pal-close').onclick = function () { togglePalette(false); };
@@ -377,9 +377,9 @@
       '<tr><td>Not answered</td><td>' + (n - answered) + '</td></tr>' +
       (S.mode === 'exam' ? '<tr><td>Marked for review</td><td>' + marked + '</td></tr>' : '') +
       (S.mode === 'exam' ? '<tr><td>Time left</td><td>' + fmtTime(S.remaining) + '</td></tr>' : '') +
-      '</table><p>Submit ke baad answers change nahi honge.</p>';
-    modal({ title: 'Test submit karein?', body: body,
-      actions: [{ label: 'Wapas jao' }, { label: 'Submit', cls: 'danger', onClick: function () { finish(false); } }] });
+      '</table><p>You can\'t change your answers after submitting.</p>';
+    modal({ title: 'Submit the test?', body: body,
+      actions: [{ label: 'Go back' }, { label: 'Submit', cls: 'danger', onClick: function () { finish(false); } }] });
   }
 
   function finish(auto) {
@@ -431,31 +431,31 @@
     var attempted = R.correct + R.wrong;
     var acc = attempted ? Math.round(R.correct / attempted * 100) : 0;
     if (attempted) {
-      out.push('Aapne <b>' + attempted + '</b> sawal attempt kiye, unme se <b>' + acc + '%</b> sahi. ' +
-        (acc >= 80 ? 'Accuracy bahut achhi hai. Ab speed aur attempts badhao.' :
-         acc >= 60 ? 'Accuracy theek hai. Galat answers ke reasons padhkar isse 80% tak le jao.' :
-         'Accuracy kam hai. Exam me sirf woh sawal karo jinme confident ho, baaki skip karo.'));
-    } else out.push('Aapne koi sawal attempt nahi kiya. Pehle <b>Practice mode</b> me explanations padh kar concepts clear karo.');
+      out.push('You attempted <b>' + attempted + '</b> questions and got <b>' + acc + '%</b> of them right. ' +
+        (acc >= 80 ? 'Great accuracy. Now work on speed and attempting more questions.' :
+         acc >= 60 ? 'Decent accuracy. Read the explanations for the wrong ones to push it towards 80%.' :
+         'Accuracy is low. In the exam, answer only the questions you are sure about and skip the rest.'));
+    } else out.push('You did not attempt any question. Try <b>Practice mode</b> first and learn the concepts from the explanations.');
     if (R.wrong) {
-      out.push('Negative marking se <b>' + fmtMarks(R.wrong * CFG.negPerQ) + ' marks</b> kate (' + R.wrong + ' galat × 0.125). ' +
-        'Guess tabhi karo jab kam se kam 2 options pakka galat lag rahe hon.');
+      out.push('Negative marking cost you <b>' + fmtMarks(R.wrong * CFG.negPerQ) + ' marks</b> (' + R.wrong + ' wrong × 0.125). ' +
+        'Guess only when you can rule out at least 2 options.');
     }
     var weak = topics.filter(function (t) { return t.pct < 0.5; }).sort(function (a, b) { return a.pct - b.pct; });
     var strong = topics.filter(function (t) { return t.pct >= 0.75; });
-    if (weak.length) out.push('<b>In topics ko revise karo:</b> ' + weak.map(function (t) { return esc(t.topic) + ' (' + t.correct + '/' + t.total + ')'; }).join(', ') + '. Neeche "Galat" filter lagakar unke reasons padho.');
-    if (strong.length) out.push('<b>Strong topics:</b> ' + strong.map(function (t) { return esc(t.topic); }).join(', ') + '. Inhe exam me pehle aur jaldi karo.');
+    if (weak.length) out.push('<b>Revise these topics:</b> ' + weak.map(function (t) { return esc(t.topic) + ' (' + t.correct + '/' + t.total + ')'; }).join(', ') + '. Use the "Wrong" filter below to read their explanations.');
+    if (strong.length) out.push('<b>Strong topics:</b> ' + strong.map(function (t) { return esc(t.topic); }).join(', ') + '. Do these first in the exam.');
     if (R.mode === 'exam') {
       var avg = attempted ? R.timeSec / attempted : 0;
-      out.push('Time: <b>' + fmtTime(R.timeSec) + '</b> laga' + (attempted ? ', yaani attempt kiye har sawal par ~' + Math.round(avg) + ' sec' : '') +
-        '. Exam me ek sawal ke liye ~' + Math.round(TARGET_SEC) + ' sec milte hain. ' +
-        (R.auto ? 'Time khatam ho gaya, isliye agli baar mushkil sawal par atko mat: Mark karo aur aage badho.' :
-         R.timeSec < CFG.examMinutes * 60 * 0.6 ? 'Aapne jaldi khatam kiya. Bacha time marked sawal dobara check karne me lagao.' : ''));
+      out.push('You took <b>' + fmtTime(R.timeSec) + '</b>' + (attempted ? ', about ' + Math.round(avg) + ' sec per attempted question' : '') +
+        '. The exam allows about ' + Math.round(TARGET_SEC) + ' sec per question. ' +
+        (R.auto ? 'Time ran out. Next time, don\'t get stuck on a hard question: mark it and move on.' :
+         R.timeSec < CFG.examMinutes * 60 * 0.6 ? 'You finished early. Use the spare time to recheck marked questions.' : ''));
     }
     var set = getSet(R.setId);
     var slow = R.items.map(function (it, i) { return { i: i, sec: it.sec }; })
       .filter(function (x) { return x.sec > TARGET_SEC * 2; })
       .sort(function (a, b) { return b.sec - a.sec; }).slice(0, 3);
-    if (slow.length) out.push('Sabse zyada time inpar laga: ' + slow.map(function (x) {
+    if (slow.length) out.push('Most time spent on: ' + slow.map(function (x) {
       return 'Q' + (x.i + 1) + ' (' + esc(set.questions[x.i].topic) + ', ' + x.sec + 's)';
     }).join(', ') + '.');
     return out;
@@ -469,7 +469,7 @@
     var pct = Math.max(0, R.score) / maxMarks;
     var attempted = R.correct + R.wrong;
     var acc = attempted ? Math.round(R.correct / attempted * 100) : 0;
-    var head = pct >= 0.75 ? 'Shandaar! 🎉' : pct >= 0.5 ? 'Achha prayas! 👍' : pct >= 0.25 ? 'Thodi aur practice chahiye' : 'Basics revise karo, ho jayega! 💪';
+    var head = pct >= 0.75 ? 'Excellent work' : pct >= 0.5 ? 'Good effort' : pct >= 0.25 ? 'Needs more practice' : 'Revise the basics and try again';
     var sorted = topics.slice().sort(function (a, b) { return a.pct - b.pct; });
 
     var html = '<div class="wrap result">' +
@@ -477,29 +477,29 @@
         '<div class="ring" style="--p:' + pct.toFixed(3) + '"><div><b>' + fmtMarks(R.score) + '</b><small>/ ' + fmtMarks(maxMarks) + ' marks</small></div></div>' +
         '<div class="res-info"><p class="eyebrow">' + esc(set.title) + ' · ' + (R.mode === 'exam' ? 'Exam mode' : 'Practice mode') + '</p>' +
           '<h1>' + head + '</h1><p>' + esc(R.name || '—') + ' · ' + fmtDate(R.ts) + '</p>' +
-          (R.auto ? '<p class="note">Time khatam: test apne aap submit ho gaya.</p>' : '') +
+          (R.auto ? '<p class="note">Time ran out, so the test was submitted automatically.</p>' : '') +
           '<div id="sync">' + syncBadge(R.sync) + '</div>' +
           '<div class="res-actions">' +
-            '<button class="btn primary" id="r-retake">Dobara do</button>' +
-            '<button class="btn wa" id="r-share">WhatsApp par bhejo</button>' +
+            '<button class="btn primary" id="r-retake">Retake</button>' +
+            '<button class="btn wa" id="r-share">Share on WhatsApp</button>' +
             '<button class="btn" id="r-home">Home</button>' +
           '</div></div>' +
       '</div>' +
       '<div class="stats">' +
-        stat('Sahi', R.correct, 'ok') + stat('Galat', R.wrong, 'bad') + stat('Skip', R.skipped, 'skip') +
+        stat('Correct', R.correct, 'ok') + stat('Wrong', R.wrong, 'bad') + stat('Skipped', R.skipped, 'skip') +
         stat('Accuracy', acc + '%') + stat('Time', fmtTime(R.timeSec)) + stat('Negative', '−' + fmtMarks(R.wrong * CFG.negPerQ), 'bad') +
       '</div>' +
       '<div class="card"><h3>Analysis</h3><ul class="insights">' + insights(R, topics).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="card"><h3>Topic-wise performance</h3><table class="topics"><thead><tr><th>Topic</th><th class="hide-sm">Progress</th><th style="text-align:right">Sahi</th><th style="text-align:right">Marks</th></tr></thead><tbody>' +
+      '<div class="card"><h3>Topic-wise performance</h3><table class="topics"><thead><tr><th>Topic</th><th class="hide-sm">Progress</th><th style="text-align:right">Correct</th><th style="text-align:right">Marks</th></tr></thead><tbody>' +
         sorted.map(function (t) {
           var badge = t.pct < 0.5 ? '<span class="badge weak">Revise</span>' : t.pct >= 0.75 ? '<span class="badge strong">Strong</span>' : '';
           return '<tr><td class="tname">' + esc(t.topic) + badge + '</td>' +
-            '<td class="hide-sm"><div class="bar" title="' + t.correct + ' sahi, ' + t.wrong + ' galat, ' + t.skipped + ' skip">' +
+            '<td class="hide-sm"><div class="bar" title="' + t.correct + ' correct, ' + t.wrong + ' wrong, ' + t.skipped + ' skipped">' +
               '<i class="c" style="width:' + (t.correct / t.total * 100) + '%"></i><i class="w" style="width:' + (t.wrong / t.total * 100) + '%"></i></div></td>' +
             '<td class="num">' + t.correct + '/' + t.total + '</td><td class="num">' + fmtMarks(t.marks) + '</td></tr>';
         }).join('') +
-      '</tbody></table><p class="muted" style="font-size:.8rem;margin:10px 0 0">Hara = sahi, laal = galat, grey = skip. Sabse kamzor topic upar hai.</p></div>' +
-      '<div class="card"><h3>Answer review</h3><p class="muted" style="margin:4px 0 0">Har sawal ke har option ka reason Hinglish me.</p>' +
+      '</tbody></table><p class="muted" style="font-size:.8rem;margin:10px 0 0">Green = correct, red = wrong, grey = skipped. Weakest topics are listed first.</p></div>' +
+      '<div class="card"><h3>Answer review</h3><p class="muted" style="margin:4px 0 0">Every option of every question, explained.</p>' +
         '<div class="filters" id="filters"></div><div id="review"></div></div>' +
     '</div>';
 
@@ -516,7 +516,7 @@
   function renderReview(R) {
     var set = getSet(R.setId);
     var counts = { all: R.total, bad: R.wrong, skip: R.skipped, ok: R.correct };
-    var labels = { all: 'Sab', bad: 'Galat', skip: 'Skip', ok: 'Sahi' };
+    var labels = { all: 'All', bad: 'Wrong', skip: 'Skipped', ok: 'Correct' };
     $('#filters').innerHTML = ['all', 'bad', 'skip', 'ok'].map(function (f) {
       return '<button data-f="' + f + '" aria-pressed="' + (reviewFilter === f) + '">' + labels[f] + ' (' + counts[f] + ')</button>';
     }).join('');
@@ -526,13 +526,13 @@
       var it = R.items[i];
       var st = it.ok === true ? 'ok' : it.ok === false ? 'bad' : 'skip';
       if (reviewFilter !== 'all' && reviewFilter !== st) return '';
-      var res = st === 'ok' ? '✓ Sahi' : st === 'bad' ? '✗ Galat' : '– Skip';
+      var res = st === 'ok' ? '✓ Correct' : st === 'bad' ? '✗ Wrong' : '– Skipped';
       return '<div class="rv"><div class="rv-head"><span class="qnum">Q' + (i + 1) + '</span><span class="chip">' + esc(q.topic) + '</span>' +
         '<span class="chip lvl">' + esc(q.lvl) + '</span>' + (q.bonus ? '<span class="chip warn">Bonus</span>' : '') +
         '<span class="res ' + st + '">' + res + ' · ' + it.sec + 's</span></div>' +
         '<h3 class="qtext">' + esc(q.q) + '</h3>' + explainHtml(q, it.ord || q.o.map(function (_, k) { return k; }), it.ch) + '</div>';
     }).join('');
-    $('#review').innerHTML = rows || '<p class="empty">Is filter me koi sawal nahi hai.</p>';
+    $('#review').innerHTML = rows || '<p class="empty">No questions in this filter.</p>';
   }
 
   function explainHtml(q, ord, chosen) {
@@ -540,28 +540,28 @@
     var right = q.o[q.a];
     var head;
     if (chosen == null) {
-      head = '<div class="verdict skip">Skip kiya. Sahi answer: ' + posOf(q.a) + '. ' + esc(right[0]) + '</div>';
+      head = '<div class="verdict skip">Skipped. Correct answer: ' + posOf(q.a) + '. ' + esc(right[0]) + '</div>';
     } else if (chosen === q.a) {
-      head = '<div class="verdict ok">✓ Sahi jawab! +' + CFG.marksPerQ + '<p>' + esc(right[1]) + '</p></div>';
+      head = '<div class="verdict ok">✓ Correct! +' + CFG.marksPerQ + '<p>' + esc(whyWrong(right[1])) + '</p></div>';
     } else {
-      head = '<div class="verdict bad">✗ Galat jawab (−' + CFG.negPerQ + '). Aapne chuna: ' + posOf(chosen) + '. ' + esc(q.o[chosen][0]) +
-        '<p><b>Kyun galat:</b> ' + esc(whyWrong(q.o[chosen][1])) + '</p>' +
-        '<p><b>Sahi answer: ' + posOf(q.a) + '. ' + esc(right[0]) + '</b></p></div>';
+      head = '<div class="verdict bad">✗ Wrong (−' + CFG.negPerQ + '). You chose: ' + posOf(chosen) + '. ' + esc(q.o[chosen][0]) +
+        '<p><b>Why it\'s wrong:</b> ' + esc(whyWrong(q.o[chosen][1])) + '</p>' +
+        '<p><b>Correct answer: ' + posOf(q.a) + '. ' + esc(right[0]) + '</b></p></div>';
     }
     var list = ord.map(function (oi, pos) {
       var isA = oi === q.a, isC = oi === chosen;
       return '<li class="' + (isA ? 'ok' : isC ? 'bad' : '') + '"><span class="ol">' + LETTERS[pos] + '</span><div><b>' + esc(q.o[oi][0]) + '</b>' +
-        (isA ? '<em class="tag ok">Sahi answer</em>' : '') + (isC && !isA ? '<em class="tag">Aapka answer</em>' : '') +
+        (isA ? '<em class="tag ok">Correct answer</em>' : '') + (isC && !isA ? '<em class="tag">Your answer</em>' : '') +
         '<p>' + esc(q.o[oi][1]) + '</p></div></li>';
     }).join('');
-    return '<section class="explain">' + head + '<h4>Har option kyun sahi / galat hai</h4><ul class="why">' + list + '</ul>' +
-      (q.tip ? '<div class="tip"><b>💡 Yaad rakhne ka trick:</b> ' + esc(q.tip) + '</div>' : '') +
+    return '<section class="explain">' + head + '<h4>Why each option is right or wrong</h4><ul class="why">' + list + '</ul>' +
+      (q.tip ? '<div class="tip"><b>💡 Memory trick:</b> ' + esc(q.tip) + '</div>' : '') +
       '<p class="src">Source: ' + esc(q.src) + '</p></section>';
   }
 
-  // "Galat. Data mining ..." → "Data mining ..." (the label already says it is wrong)
+  // "Galat. Data mining ..." → "Data mining ..." (the banner already says right/wrong)
   function whyWrong(s) {
-    var t = s.replace(/^Galat[.,]\s*/, '');
+    var t = s.replace(/^(Galat[.,]|Sahi!)\s*/, '');
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
@@ -572,7 +572,7 @@
       '👤 ' + (R.name || '—') + '\n' +
       '🎯 Score: ' + fmtMarks(R.score) + ' / ' + fmtMarks(R.total * CFG.marksPerQ) + '\n' +
       '✅ ' + R.correct + '   ❌ ' + R.wrong + '   ⏭ ' + R.skipped + '   ⏱ ' + fmtTime(R.timeSec) + '\n' +
-      (weak.length ? '📌 Revise: ' + weak.join(', ') + '\n' : '') +
+      (weak.length ? '📌 To revise: ' + weak.join(', ') + '\n' : '') +
       location.href.split('#')[0].split('?')[0];
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
   }
@@ -581,9 +581,9 @@
      SAVE TO GOOGLE SHEET (optional; see README)
      ===================================================================== */
   function syncBadge(state) {
-    if (state === 'sent') return '<span class="sync ok">✓ Result save ho gaya</span>';
-    if (state === 'pending') return '<span class="sync">Result save ho raha hai…</span>';
-    if (state === 'failed') return '<span class="sync bad">Internet nahi tha. Result agli baar page kholne par save hoga.</span>';
+    if (state === 'sent') return '<span class="sync ok">✓ Result saved</span>';
+    if (state === 'pending') return '<span class="sync">Saving result…</span>';
+    if (state === 'failed') return '<span class="sync bad">You were offline. The result will be saved the next time you open the quiz.</span>';
     return '';
   }
 
@@ -663,7 +663,7 @@
 
   /* ---------- boot ---------- */
   if (!SETS.length) {
-    document.body.innerHTML = '<p style="padding:24px;font:16px sans-serif">Questions load nahi hue. data/ folder check karein.</p>';
+    document.body.innerHTML = '<p style="padding:24px;font:16px sans-serif">The questions failed to load. Check the data/ folder.</p>';
     return;
   }
   renderHome();

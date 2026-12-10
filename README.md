@@ -1,6 +1,6 @@
 # RRB PO & Clerk Mains: Computer Mock Tests (DBMS & Memory)
 
-Two 40-question mock tests in the real IBPS RRB Mains computer pattern: 5 options, 20 marks, 15 minutes, and 0.125 marks cut for each wrong answer. Every option has a short explanation in Hinglish saying why it is right or wrong.
+Two 40-question mock tests in the real IBPS RRB Mains computer pattern: 5 options, 20 marks, 15 minutes, and 0.125 marks cut for each wrong answer. The interface is in English; every option has a short explanation in Hinglish saying why it is right or wrong.
 
 - **Set 1 · RRB Pattern Mock:** most questions come from topics that have appeared in past RRB papers (Schema, Keys, Cache, Metadata, Transactions). It has no Hashing questions.
 - **Set 2 · All 10 Topics:** 4 questions each on Schema, Metadata, Primary Key, Foreign Key, Hierarchy in DB, Caching, Buffering, ACID, Indexing and Hashing. The 4 Hashing questions are marked as bonus because Hashing has not appeared in past RRB papers.

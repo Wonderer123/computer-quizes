@@ -5,8 +5,8 @@ window.QUIZ_SETS = window.QUIZ_SETS || [];
 window.QUIZ_SETS.push({
   id: "set1",
   title: "Set 1 · RRB Pattern Mock",
-  subtitle: "Exam jaisa weightage: Schema, Keys, Cache, Metadata, Transactions",
-  blurb: "Jo topics RRB PYQs me sach me aaye hain, unpar zyada sawal. Hashing nahi hai (RRB me abhi tak nahi aaya).",
+  subtitle: "Weighted like the real exam: Schema, Keys, Cache, Metadata, Transactions",
+  blurb: "More questions on topics that have actually appeared in RRB papers. No Hashing, since it hasn't appeared in RRB papers.",
   questions: [
     /* ---------- Batch 1: Schema & 3-level architecture ---------- */
     { id: "s1q01", topic: "Schema", lvl: "Clerk", src: "RRB PYQ (Guidely Q84), typo fixed",

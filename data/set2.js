@@ -4,8 +4,8 @@ window.QUIZ_SETS = window.QUIZ_SETS || [];
 window.QUIZ_SETS.push({
   id: "set2",
   title: "Set 2 · All 10 Topics",
-  subtitle: "Har topic se 4 sawal: Schema, Metadata, Keys, Hierarchy, Cache, Buffer, ACID, Indexing, Hashing",
-  blurb: "Q37 se Q40 (Hashing) bonus hain: RRB ke purane papers me abhi tak nahi aaye, par concept clear rahega.",
+  subtitle: "4 questions on each topic: Schema, Metadata, Keys, Hierarchy, Cache, Buffer, ACID, Indexing, Hashing",
+  blurb: "Q37–Q40 (Hashing) are bonus questions: not seen in past RRB papers, but good for the concept.",
   questions: [
     /* ---------- Schema ---------- */
     { id: "s2q01", topic: "Schema", lvl: "Clerk", src: "BankersAdda 2025 RRB Capsule",
